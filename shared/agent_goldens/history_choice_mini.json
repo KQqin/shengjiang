@@ -1,0 +1,396 @@
+{
+  "title": "历史抉择 · 样例课（廉洁守初心）",
+  "announcement": "你将代入革命年代青年角色，在关键抉择中体会公私边界与理想信念。",
+  "characters": [
+    {
+      "id": "demo-youth",
+      "name": "样例青年",
+      "title": "苏区基层干部",
+      "intro": "负责保管少量公用经费，途中遭遇补给困难。",
+      "round1": {
+        "story": "深山补给中断，你贴身保管公用银两，饥寒交迫。",
+        "options": [
+          {
+            "key": "A",
+            "text": "动用少量公款购粮",
+            "deduction": "公私边界出现裂痕。",
+            "mark": "失范",
+            "branch": "A",
+            "deductionImage": ""
+          },
+          {
+            "key": "B",
+            "text": "坚持不动公款，沿途求援",
+            "deduction": "守住底线，把集体利益放在个人之上。",
+            "mark": "正向",
+            "branch": "B",
+            "deductionImage": ""
+          },
+          {
+            "key": "C",
+            "text": "把公款藏山洞再外出",
+            "deduction": "脱离看管，风险上升。",
+            "mark": "摇摆",
+            "branch": "C",
+            "deductionImage": ""
+          }
+        ],
+        "sceneImage": ""
+      },
+      "round2": {
+        "A": {
+          "story": "同乡劝你带着银两隐姓埋名。",
+          "options": [
+            {
+              "key": "A",
+              "text": "带走全部经费远走",
+              "deduction": "彻底失守。",
+              "mark": "失范",
+              "node": "A1",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "继续犹豫观望",
+              "deduction": "界限模糊。",
+              "mark": "摇摆",
+              "node": "A2",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "停止挪用并封存剩余",
+              "deduction": "及时止损。",
+              "mark": "正向",
+              "node": "A3",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        },
+        "B": {
+          "story": "联络员告知临时组织急需经费。",
+          "options": [
+            {
+              "key": "A",
+              "text": "完整上交全部银两",
+              "deduction": "始终坚守。",
+              "mark": "正向",
+              "node": "B1",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "先留一部分防身",
+              "deduction": "仍有私心。",
+              "mark": "摇摆",
+              "node": "B2",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "质疑对方身份拒交",
+              "deduction": "延误组织运转。",
+              "mark": "失范",
+              "node": "B3",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        },
+        "C": {
+          "story": "回山洞发现藏匿处有被人翻动痕迹。",
+          "options": [
+            {
+              "key": "A",
+              "text": "连夜转移并贴身保管",
+              "deduction": "亡羊补牢。",
+              "mark": "正向",
+              "node": "C1",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "再找更深山洞藏匿",
+              "deduction": "风险未除。",
+              "mark": "摇摆",
+              "node": "C2",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "放弃寻找另谋出路",
+              "deduction": "失职。",
+              "mark": "失范",
+              "node": "C3",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        }
+      },
+      "round3": {
+        "A1": {
+          "story": "样例第三轮节点 A1：公款保管进入最后抉择。",
+          "options": [
+            {
+              "key": "A",
+              "text": "完整上交并说明经过",
+              "deduction": "守住底线。",
+              "mark": "正向",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "先观望再决定",
+              "deduction": "界限仍模糊。",
+              "mark": "摇摆",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "隐瞒并挪作私用",
+              "deduction": "失守。",
+              "mark": "失范",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        },
+        "A2": {
+          "story": "样例第三轮节点 A2：公款保管进入最后抉择。",
+          "options": [
+            {
+              "key": "A",
+              "text": "完整上交并说明经过",
+              "deduction": "守住底线。",
+              "mark": "正向",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "先观望再决定",
+              "deduction": "界限仍模糊。",
+              "mark": "摇摆",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "隐瞒并挪作私用",
+              "deduction": "失守。",
+              "mark": "失范",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        },
+        "A3": {
+          "story": "样例第三轮节点 A3：公款保管进入最后抉择。",
+          "options": [
+            {
+              "key": "A",
+              "text": "完整上交并说明经过",
+              "deduction": "守住底线。",
+              "mark": "正向",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "先观望再决定",
+              "deduction": "界限仍模糊。",
+              "mark": "摇摆",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "隐瞒并挪作私用",
+              "deduction": "失守。",
+              "mark": "失范",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        },
+        "B1": {
+          "story": "样例第三轮节点 B1：公款保管进入最后抉择。",
+          "options": [
+            {
+              "key": "A",
+              "text": "完整上交并说明经过",
+              "deduction": "守住底线。",
+              "mark": "正向",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "先观望再决定",
+              "deduction": "界限仍模糊。",
+              "mark": "摇摆",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "隐瞒并挪作私用",
+              "deduction": "失守。",
+              "mark": "失范",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        },
+        "B2": {
+          "story": "样例第三轮节点 B2：公款保管进入最后抉择。",
+          "options": [
+            {
+              "key": "A",
+              "text": "完整上交并说明经过",
+              "deduction": "守住底线。",
+              "mark": "正向",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "先观望再决定",
+              "deduction": "界限仍模糊。",
+              "mark": "摇摆",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "隐瞒并挪作私用",
+              "deduction": "失守。",
+              "mark": "失范",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        },
+        "B3": {
+          "story": "样例第三轮节点 B3：公款保管进入最后抉择。",
+          "options": [
+            {
+              "key": "A",
+              "text": "完整上交并说明经过",
+              "deduction": "守住底线。",
+              "mark": "正向",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "先观望再决定",
+              "deduction": "界限仍模糊。",
+              "mark": "摇摆",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "隐瞒并挪作私用",
+              "deduction": "失守。",
+              "mark": "失范",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        },
+        "C1": {
+          "story": "样例第三轮节点 C1：公款保管进入最后抉择。",
+          "options": [
+            {
+              "key": "A",
+              "text": "完整上交并说明经过",
+              "deduction": "守住底线。",
+              "mark": "正向",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "先观望再决定",
+              "deduction": "界限仍模糊。",
+              "mark": "摇摆",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "隐瞒并挪作私用",
+              "deduction": "失守。",
+              "mark": "失范",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        },
+        "C2": {
+          "story": "样例第三轮节点 C2：公款保管进入最后抉择。",
+          "options": [
+            {
+              "key": "A",
+              "text": "完整上交并说明经过",
+              "deduction": "守住底线。",
+              "mark": "正向",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "先观望再决定",
+              "deduction": "界限仍模糊。",
+              "mark": "摇摆",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "隐瞒并挪作私用",
+              "deduction": "失守。",
+              "mark": "失范",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        },
+        "C3": {
+          "story": "样例第三轮节点 C3：公款保管进入最后抉择。",
+          "options": [
+            {
+              "key": "A",
+              "text": "完整上交并说明经过",
+              "deduction": "守住底线。",
+              "mark": "正向",
+              "deductionImage": ""
+            },
+            {
+              "key": "B",
+              "text": "先观望再决定",
+              "deduction": "界限仍模糊。",
+              "mark": "摇摆",
+              "deductionImage": ""
+            },
+            {
+              "key": "C",
+              "text": "隐瞒并挪作私用",
+              "deduction": "失守。",
+              "mark": "失范",
+              "deductionImage": ""
+            }
+          ],
+          "sceneImage": ""
+        }
+      },
+      "endingRules": [
+        {
+          "id": "赤胆守廉者",
+          "rule": "关键抉择多为正向",
+          "summary": "守住公私边界。",
+          "image": ""
+        }
+      ],
+      "portrait": ""
+    }
+  ],
+  "globalEndings": {
+    "赤胆守廉者": "你守住了公私边界，把集体利益放在个人得失之前。"
+  },
+  "endingOrder": [
+    "赤胆守廉者"
+  ],
+  "assetsBase": "",
+  "teacherMode": true
+}

@@ -1,0 +1,152 @@
+{
+  "id": "demo-script-mini",
+  "title": "样例剧本杀 · 账目微澜",
+  "subtitle": "课堂迷你版",
+  "maxPlayers": 4,
+  "maxConnections": 5,
+  "phases": [
+    {
+      "id": 0,
+      "key": "lobby",
+      "name": "入场",
+      "displayType": "lobby",
+      "durationSec": 120,
+      "showTimer": false,
+      "hostHint": "等待学生加入"
+    },
+    {
+      "id": 1,
+      "key": "script",
+      "name": "读剧本",
+      "displayType": "script",
+      "durationSec": 300,
+      "showTimer": true,
+      "hostHint": "阅读个人剧本"
+    },
+    {
+      "id": 2,
+      "key": "search1",
+      "name": "一轮线索",
+      "displayType": "search",
+      "durationSec": 300,
+      "showTimer": true,
+      "hostHint": "发放私人线索并讨论"
+    },
+    {
+      "id": 3,
+      "key": "vote",
+      "name": "讨论投票",
+      "displayType": "vote",
+      "durationSec": 240,
+      "showTimer": true,
+      "hostHint": "填写真相与责任人"
+    },
+    {
+      "id": 4,
+      "key": "reveal",
+      "name": "揭晓",
+      "displayType": "reveal",
+      "durationSec": 180,
+      "showTimer": false,
+      "hostHint": "复盘思政小结"
+    }
+  ],
+  "displayTypes": {
+    "lobby": { "label": "入场准备", "icon": "🚪" },
+    "script": { "label": "读剧本", "icon": "📜" },
+    "search": { "label": "搜证", "icon": "🔍" },
+    "vote": { "label": "投票", "icon": "🗳️" },
+    "reveal": { "label": "揭晓", "icon": "✨" }
+  },
+  "background": "物资站出现小额账目偏差，师生共同推理：是失误、流言还是失职。本场无恶意反派，强调就事论事。",
+  "incident": {
+    "title": "账目微澜",
+    "body": "月底盘点发现小额缺口与涂改痕迹，请还原经过。"
+  },
+  "publicClues": [
+    {
+      "id": "P1",
+      "title": "盘点摘要",
+      "subtitle": "站务处",
+      "category": "官方文书",
+      "icon": "📑",
+      "accent": "#8B3A3A",
+      "seal": "审",
+      "content": "缺口集中在小额粮油记录，未见大批运输损失。"
+    }
+  ],
+  "voteForm": {
+    "fields": [
+      {
+        "key": "truth",
+        "label": "事件真相",
+        "placeholder": "一两句话描述真相"
+      },
+      {
+        "key": "culprit",
+        "label": "核心责任人",
+        "placeholder": "填写姓名"
+      }
+    ],
+    "referenceAnswer": {
+      "truth": "新人涂改引发误会，知情者未及时上报，流言放大危机",
+      "culprit": "记账员（示例）"
+    }
+  },
+  "truth": {
+    "summary": "无贪污无特务。涂改与知情不报叠加流言，酿成信任危机。",
+    "timeline": [
+      "新人涂改账页",
+      "盘点对不上引发争执",
+      "流言扩散",
+      "复盘澄清"
+    ],
+    "moral": "小错隐瞒会放大危机；以证说话、及时上报更重要。"
+  },
+  "roles": [
+    {
+      "id": "role-a",
+      "name": "老会计",
+      "gender": "男",
+      "title": "总账",
+      "tag": "严谨",
+      "group": "core",
+      "introOrder": 1,
+      "poster": "",
+      "publicIntro": "资深会计，原则性强。",
+      "personalScript": [
+        "你发现新人有涂改习惯但未严肃上报。",
+        "你怀疑库房管理粗放。"
+      ],
+      "secretTasks": [
+        "隐瞒监督缺位",
+        "举证库房问题"
+      ],
+      "privateClues": [
+        "【物证】账页残角有反复擦拭痕迹。"
+      ]
+    },
+    {
+      "id": "role-b",
+      "name": "记账员",
+      "gender": "女",
+      "title": "青年记账",
+      "tag": "新人",
+      "group": "core",
+      "introOrder": 2,
+      "poster": "",
+      "publicIntro": "入职不久的青年记账员。",
+      "personalScript": [
+        "你为了账页整洁私下涂改。",
+        "风波后你既慌又委屈。"
+      ],
+      "secretTasks": [
+        "隐瞒涂改习惯",
+        "为自己辩解"
+      ],
+      "privateClues": [
+        "【风闻】站内已有关于私下递物的议论。"
+      ]
+    }
+  ]
+}

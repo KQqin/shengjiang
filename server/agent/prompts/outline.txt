@@ -1,0 +1,12 @@
+请根据主题、学习目标、素材卡片与节点列表，生成课件构思方案 JSON，字段：
+{
+  "topic": "...",
+  "home_copy": "首页主题描述",
+  "learning_goals": ["..."],
+  "node_plans": [
+    {"node_id": "...", "type": "history_choice|script_kill|cinema|sandbox|lesson_script|home", "role": "该节点课堂作用", "summary": "一句话方案"}
+  ],
+  "notes": "...",
+  "unverified": true/false
+}
+type 必须与输入节点一致。home 节点也要给文案角色说明。lesson_script 说明讲稿怎么服务本课主线。

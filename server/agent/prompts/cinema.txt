@@ -1,0 +1,4 @@
+生成「时空影院」分支剧情配置 JSON：
+id, title, theme, intro, start_scene_id, scenes[], unverified
+scenes 每项：id, title, narration, visual_hint, choices[{key,text,next_scene_id,reflection}], is_ending, ending_moral
+至少 3 个场景，含 1 个起点与不少于 2 个结局；选择要体现价值冲突。

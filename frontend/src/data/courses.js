@@ -1,4 +1,5 @@
 export const courses = [
+  { id: 12, title: '经济贸易学院十二月党日活动', series: '新时代思政系列', filter: 'newera', h: 't', hot: 96, new: -1, note: '图文授课 · 视频', grad: 'linear-gradient(135deg,#C62828,#6E140E)', cover: 'assets/course-covers/12.jpg' },
   { id: 11, title: '革命年代青年榜样故事', series: '革命年代青年榜样系列', filter: 'youth', h: 't', hot: 92, new: 0, games: 2, grad: 'linear-gradient(135deg,#FF8FAB,#C62828)', cover: 'assets/course-covers/11.png' },
   { id: 1, title: '五四运动与新文化启蒙', series: '觉醒年代系列', filter: 'awakening', h: 't', hot: 98, new: 1, grad: 'linear-gradient(135deg,#FF6B6B,#C62828)', cover: 'assets/course-covers/1.png' },
   { id: 2, title: '李大钊与马克思主义传播', series: '觉醒年代系列', filter: 'awakening', h: 'm', hot: 85, new: 3, grad: 'linear-gradient(135deg,#FF8FAB,#9B2335)', cover: 'assets/course-covers/2.jpeg' },
@@ -13,6 +14,7 @@ export const courses = [
 ]
 
 export const slides = [
+  { title: '十二月党日活动', tag: '经济贸易学院', desc: '图文领学 · 视频学习 · 心得交流', id: 12 },
   { title: '革命年代青年榜样故事', tag: '革命年代青年榜样系列', desc: '全新上线 · 含历史抉择生成器 + 红色剧本杀', id: 11 },
   { title: '五四运动与新文化启蒙', tag: '觉醒年代系列', desc: '沉浸式互动全景课件 · 含 2 个游戏节点', id: 1 },
   { title: '遵义会议：生死攸关转折点', tag: '长征精神系列', desc: '策略推演 + 历史抉择互动', id: 4 },

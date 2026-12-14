@@ -19,16 +19,7 @@ function sharedStaticPlugin() {
         if (!filePath.startsWith(sharedRoot) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
           return next()
         }
-        const ext = path.extname(filePath).toLowerCase()
-        const mime =
-          ext === '.png'
-            ? 'image/png'
-            : ext === '.jpg' || ext === '.jpeg'
-              ? 'image/jpeg'
-              : ext === '.webp'
-                ? 'image/webp'
-                : 'application/octet-stream'
-        res.setHeader('Content-Type', mime)
+        res.setHeader('Content-Type', filePath.endsWith('.png') ? 'image/png' : 'application/octet-stream')
         fs.createReadStream(filePath).pipe(res)
       })
     },

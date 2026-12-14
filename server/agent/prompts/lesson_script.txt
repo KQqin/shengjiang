@@ -1,0 +1,12 @@
+生成「主题讲稿」课件配置 JSON，结构必须包含：
+title, opening, sections[3-5], closing, discussion_prompts, unverified
+
+sections 每项：heading, body, board
+- body：可直接口述的课堂讲稿，每段 120–280 字，口语化、适合大屏辅助
+- board：板书/大屏短句，一行内 1–3 个要点
+
+要求：
+1. 紧扣主题、学习目标与素材；缺依据处用审慎表述，并把 unverified 设为 true。
+2. 不是游戏分支配置；不要输出选项树、角色卡或节点跳转。
+3. discussion_prompts 给 2–4 个课堂追问。
+4. 只输出合法 JSON。

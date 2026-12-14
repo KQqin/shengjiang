@@ -304,7 +304,8 @@ onUnmounted(() => {
               <view class="poster-body-title">{{ c.title }}</view>
               <view class="poster-series">{{ c.series }}</view>
               <view class="poster-meta">
-                <text>🎮 {{ c.games || 1 }} 个互动</text>
+                <text v-if="c.note">{{ c.note }}</text>
+                <text v-else>🎮 {{ c.games || 1 }} 个互动</text>
                 <text>{{ c.hot }} 人学习</text>
               </view>
             </view>
@@ -346,7 +347,8 @@ onUnmounted(() => {
                     <view class="poster-body-title">{{ c.title }}</view>
                     <view class="poster-series">{{ c.series }}</view>
                     <view class="poster-meta">
-                      <text>🎮 {{ c.games || 1 }} 个互动</text>
+                      <text v-if="c.note">{{ c.note }}</text>
+                      <text v-else>🎮 {{ c.games || 1 }} 个互动</text>
                       <text>{{ c.hot }} 人学习</text>
                     </view>
                   </view>

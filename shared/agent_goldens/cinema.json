@@ -1,0 +1,50 @@
+{
+  "id": "cinema-longmarch-fork",
+  "title": "时空影院 · 岔路口的选择",
+  "theme": "长征途中的群众纪律",
+  "intro": "你将进入一段可分支的历史情境短片叙事，在关键节点做出选择并看见不同走向。",
+  "start_scene_id": "s1",
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "借宿村民家",
+      "narration": "夜宿农家，屋内仅有半袋口粮。有人提议先拿口粮垫饥，天亮再说明。",
+      "visual_hint": "油灯、土屋、半袋粮食",
+      "choices": [
+        {
+          "key": "A",
+          "text": "先动用口粮，天亮补偿",
+          "next_scene_id": "s2a",
+          "reflection": "方便一时，却可能失信于群众。"
+        },
+        {
+          "key": "B",
+          "text": "宁挨饿也不动群众一粒米",
+          "next_scene_id": "s2b",
+          "reflection": "纪律换信任。"
+        }
+      ],
+      "is_ending": false,
+      "ending_moral": ""
+    },
+    {
+      "id": "s2a",
+      "title": "失信之后",
+      "narration": "次日村民神色冷淡，后续筹粮受阻。队伍意识到纪律裂缝的代价。",
+      "visual_hint": "冷清院坝",
+      "choices": [],
+      "is_ending": true,
+      "ending_moral": "群众纪律不是小节，失信成本会在关键时刻放大。"
+    },
+    {
+      "id": "s2b",
+      "title": "赢得信任",
+      "narration": "村民主动送来野菜，并愿意带路。纪律换来支持。",
+      "visual_hint": "晨光、野菜、带路村民",
+      "choices": [],
+      "is_ending": true,
+      "ending_moral": "把人民放在心上，路才会越走越宽。"
+    }
+  ],
+  "unverified": false
+}

@@ -8,6 +8,8 @@ import time
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
+from api.agent import router as agent_router
+from api.web import router as web_router
 from api.websocket import handle_message
 from config import DEV_MODE, FRONTEND_H5_DIR, HOST, PORT, SHARED_DIR
 from services.room_manager import RoomManager
@@ -26,7 +28,9 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="数智红途 API", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="数智红途 API", version="0.3.0", lifespan=lifespan)
+app.include_router(agent_router)
+app.include_router(web_router)
 
 if SHARED_DIR.is_dir():
     app.mount("/shared", StaticFiles(directory=str(SHARED_DIR)), name="shared")
@@ -40,6 +44,8 @@ def health():
         "devMode": DEV_MODE,
         "ws": "ready",
         "bootId": SERVER_BOOT_ID,
+        "agent": "/api/agent/health",
+        "web": "/api/web/health",
     }
 
 

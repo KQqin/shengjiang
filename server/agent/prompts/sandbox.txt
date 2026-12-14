@@ -1,0 +1,4 @@
+生成「长征沙盘」团队策略配置 JSON：
+id, title, theme, intro, initial_resources, win_condition, rounds[], ending_moral, unverified
+rounds 每项：id, title, situation, options[{key,text,cost,effect,narration}]
+至少 2 轮，每轮 2～4 选项；资源键用中文如 粮食/士气/情报。

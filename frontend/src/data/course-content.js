@@ -4,6 +4,7 @@ export const courseNames = {
   7: '乡村振兴战略解读',
   10: '延安精神与党的优良作风',
   11: '革命年代青年榜样故事',
+  12: '经济贸易学院十二月党日活动',
 }
 
 export const defaultGame = {
@@ -124,6 +125,88 @@ export const courseContent = {
         type: 'full-image',
         src: '/static/course/course-11-closing-poster.png',
         alt: '传承红色基因 · 青春向党',
+      },
+    ],
+  },
+  12: {
+    heroTitle: '经济贸易学院',
+    heroHighlight: '十二月党日',
+    heroSub: '守初心，强本领，担使命',
+    nodes: ['开篇', '三件大事', '五中全会', '增强党性', '守初心', '四个坚持', '四大支柱', '六种精神', '岗位', '一条主线', '视频', '心得'],
+    sections: [
+      { type: 'hero' },
+      {
+        type: 'block',
+        heading: '今天学三件大事',
+        points: [
+          '党的二十届五中全会精神',
+          '亚太经合组织第三十三次领导人非正式会议重要讲话精神',
+          '纪念孙中山先生诞辰160周年大会讲话精神',
+        ],
+        quote: '图文领学，再看一段视频，然后谈心得。',
+      },
+      {
+        type: 'media',
+        heading: '持之以恒推进全面从严治党',
+        image: '/static/course/party/plenum.jpg',
+        points: ['两个答案：人民监督，自我革命', '持之以恒，不是一阵风'],
+        quote: '制度面前没有例外。',
+      },
+      {
+        type: 'block',
+        heading: '增强党性是根本性任务',
+        points: ['党性看在数据、材料、评审这些细节上', '学生先守学术诚信', '教师先把课上好、把学生带好'],
+        quote: '党性，是无人监督时的选择。',
+      },
+      {
+        type: 'block',
+        heading: '严的基调，怎么守初心',
+        points: ['组织生活不走过场，材料经得起核', '学术规范上，谁签字谁负责', '服务师生，标准公开，流程留痕'],
+        quote: '严是约束，也是保护。',
+      },
+      {
+        type: 'media',
+        heading: '建设亚太共同体',
+        image: '/static/course/party/apec.jpg',
+        points: ['和衷共济', '开放融通', '开拓创新', '包容发展'],
+        quote: '四个坚持。',
+      },
+      {
+        type: 'block',
+        heading: '四大支柱，对上我们的本领',
+        points: ['经贸：规则、关税、合规', '联通：供应链、物流、跨境电商', '创新：数字贸易、绿色贸易', '发展：包容、可持续'],
+        quote: '看得懂，算得清，跟得上。',
+      },
+      {
+        type: 'media',
+        heading: '六种宝贵精神',
+        image: '/static/course/party/sun.jpg',
+        points: ['爱国救国', '心系民众', '追求真理', '百折不挠', '倡导团结', '胸怀天下'],
+        quote: '最好的纪念，是接续奋斗。',
+      },
+      {
+        type: 'block',
+        heading: '爱国奋斗，落在岗位上',
+        points: ['学生把专业学扎实，把中国故事讲清楚', '教师把课讲好，把研究做真'],
+        quote: '振兴中华，从我的专业做起。',
+      },
+      {
+        type: 'block',
+        heading: '一条主线',
+        points: ['守初心：严的基调，增强党性', '强本领：开放合作，创新增长', '担使命：爱国奋斗，振兴中华'],
+        quote: '根，干，果。',
+      },
+      {
+        type: 'video',
+        heading: '视频学习',
+        src: '/static/course/party/apec.mp4',
+        points: ['哪一句倡议，连着我的专业？', '哪一种精神，我准备接过来？'],
+      },
+      {
+        type: 'block',
+        heading: '谈心得',
+        points: ['最触动的一句话', '打算改的一件事', '谁来做，何时完成'],
+        quote: '严的基调守初心，开放合作强本领，爱国奋斗担使命。',
       },
     ],
   },

@@ -1,0 +1,6 @@
+生成「红色剧本杀」配置 JSON，结构对齐课堂联机数据：
+id, title, subtitle, maxPlayers, maxConnections, phases[], displayTypes, background, incident{title,body},
+publicClues[], voteForm{fields, referenceAnswer}, truth{summary,timeline,moral}, roles[]
+roles 每项含 id,name,gender,title,tag,group,introOrder,poster,publicIntro,personalScript[],secretTasks[],privateClues[]
+要求：无脸谱化反派；强调证据与复盘；phases 至少含 lobby/script/search/vote/reveal。
+人数可按输入调整，但结构字段齐全。

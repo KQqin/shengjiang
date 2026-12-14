@@ -256,6 +256,9 @@ onUnmounted(() => {
               >
                 {{ p }}
               </view>
+              <view v-if="sections[pageIndex].points" class="party-points">
+                <view v-for="(pt, pti) in sections[pageIndex].points" :key="'pt-' + pti" class="party-point">{{ pt }}</view>
+              </view>
               <view
                 v-for="(q, qi) in sections[pageIndex].questions || []"
                 :key="'q-' + qi"
@@ -277,6 +280,17 @@ onUnmounted(() => {
               <view v-if="sections[pageIndex].quote" class="quote">{{ sections[pageIndex].quote }}</view>
             </view>
 
+            <view v-else-if="sections[pageIndex].type === 'media'" class="party-media">
+              <image class="party-photo" :src="sections[pageIndex].image" mode="aspectFill" />
+              <view class="party-copy">
+                <view class="block-h2">{{ sections[pageIndex].heading }}</view>
+                <view v-if="sections[pageIndex].points" class="party-points">
+                  <view v-for="(pt, pti) in sections[pageIndex].points" :key="'mpt-' + pti" class="party-point">{{ pt }}</view>
+                </view>
+                <view v-if="sections[pageIndex].quote" class="quote">{{ sections[pageIndex].quote }}</view>
+              </view>
+            </view>
+
             <view v-else-if="sections[pageIndex].type === 'full-image'" class="full-image-wrap">
               <image
                 class="full-image-slide"
@@ -286,9 +300,13 @@ onUnmounted(() => {
               />
             </view>
 
-            <view v-else-if="sections[pageIndex].type === 'video'" class="block">
+            <view v-else-if="sections[pageIndex].type === 'video'" class="block party-video-block">
               <view v-if="sections[pageIndex].heading" class="block-h2">{{ sections[pageIndex].heading }}</view>
-              <view class="video-placeholder">{{ sections[pageIndex].placeholder }}</view>
+              <video v-if="sections[pageIndex].src" class="party-video" :src="sections[pageIndex].src" controls />
+              <view v-else class="video-placeholder">{{ sections[pageIndex].placeholder }}</view>
+              <view v-if="sections[pageIndex].points" class="party-points">
+                <view v-for="(pt, pti) in sections[pageIndex].points" :key="'vpt-' + pti" class="party-point">{{ pt }}</view>
+              </view>
             </view>
 
             <view v-else-if="sections[pageIndex].type === 'single-game'" class="game-card">

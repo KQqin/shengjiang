@@ -100,8 +100,71 @@ server/
 1. `ROOM_CREATED` 后存 `playerToken`
 2. 刷新后 `connected` 时发 `REJOIN_ROOM` 而非 `CREATE_ROOM`（有 token 时）
 
+## Agent 生成服务（主 Agent + 互动 Skill + 主题讲稿）
+
+默认 `AGENT_MOCK=1`，无 API Key 也可跑通黄金样例闭环。
+
+```bash
+cd server
+set AGENT_MOCK=1
+python tools/agent_cli.py --all-skills
+```
+
+| 接口 | 说明 |
+|------|------|
+| `GET /api/agent/health` | Skill 列表与 LLM 配置 |
+| `POST /api/agent/outline` | 课件构思草案 |
+| `POST /api/agent/generate` | 按节点生成配置草案 |
+| `POST /api/agent/regenerate` | 单节点重生成 |
+| `POST /api/agent/confirm` | 确认写入 `shared/generated/` |
+| `POST /api/agent/validate` | 仅 Schema 校验 |
+
+真实模型时设置：`AGENT_MOCK=0`、`LLM_API_KEY`、可选 `LLM_BASE_URL` / `AGENT_MODEL_DRAFT`。
+
+## 网页智能体
+
+抓取先进入待检集合 `sizheng_pending`。质检通过的正文才写入正式集合 `sizheng`，课包检索只读正式集合。
+
+```bash
+cd server
+py -3.12 -m pip install -r requirements.txt
+py -3.12 tools/ensure_qdrant.py
+py -3.12 tools/crawl_sizheng.py https://示例站点/
+```
+
+抓取和检索用 Python 3.12。这台机器默认的 3.14 没有中文嵌入模型的安装包。第一次抓取会下载该模型；若下载很慢，先在同一个终端执行 `$env:HF_ENDPOINT='https://hf-mirror.com'`。Qdrant 只监听 `127.0.0.1:6333`。
+
+- `POST /api/web/ingest`：`{"url","max_pages","max_depth"}`，页数不超过 40，深度不超过 2
+- `POST /api/web/run`：指令里带网址就抓取，否则按问题查库
+- `GET /api/web/search?q=`：稠密向量和 BM25 各取一批，用 RRF 合并。库没启动时返回 503，不返回空列表
+
 ## 待办
 
 - [x] `REJOIN_ROOM` + `playerToken` 断线恢复
+- [x] Agent：主编排 + 四游戏 Skill + 主题讲稿 Skill（MOCK 可验收）
 - [ ] 全组联调彩排
 - [ ] 阿里云部署
+
+### 课件生成模型
+
+课件内容生成使用阿里云百炼的 OpenAI 兼容接口，默认模型为 `qwen4-max`。本地验收继续默认使用 `AGENT_MOCK=1`，不会请求外部模型。
+
+真实模型优先写仓库根目录的 `.env`（已 gitignore），例如：
+
+```
+AGENT_MOCK=0
+LLM_API_KEY=你的百炼 API Key
+LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+AGENT_MODEL_DRAFT=qwen4-max
+AGENT_MODEL_FINAL=qwen4-max
+LLM_TRUST_ENV=0
+```
+
+也可在当前终端临时设置同名环境变量后运行：
+
+```powershell
+python tools/agent_cli.py --topic "廉洁与公私边界"
+```
+
+`LLM_API_KEY` 和 `LLM_BASE_URL` 是新配置名。为兼容原有部署，也支持 `OPENAI_API_KEY`、`OPENAI_BASE_URL`。非 MOCK 请求使用 JSON Schema 结构化输出，并继续通过 Pydantic 做业务校验。
+默认不读取本机系统代理，若运行环境确实需要代理，再设置 `LLM_TRUST_ENV=1`。

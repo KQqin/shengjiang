@@ -1,0 +1,8 @@
+生成「历史抉择」游戏配置 JSON，结构必须包含：
+title, announcement, characters[], globalEndings, endingOrder, assetsBase, teacherMode
+每个 character 含：id, name, title, intro, round1, round2, round3, endingRules, portrait
+round1 为 {story, options[3], sceneImage}
+options 每项：key(A/B/C), text, deduction, mark(正向|摇摆|失范), branch, deductionImage
+round2 必须恰好有键 A/B/C，映射到 beat；其 options 必须用 node 字段（如 A1、B2），不要用 branch
+round3 必须包含 round2 里出现的每一个 node 键，且每个键对应完整 beat（story + options[3]）
+至少 1 个角色；图像字段可空字符串。紧扣主题与素材，三选一要有价值张力。

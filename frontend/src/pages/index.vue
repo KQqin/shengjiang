@@ -137,7 +137,7 @@ onUnmounted(() => {
               <view class="slide-content">
                 <text class="slide-tag">{{ s.tag }}</text>
                 <view class="slide-title">{{ s.title }}</view>
-                <view class="slide-desc">{{ s.desc }}</view>
+                <view v-if="s.desc" class="slide-desc">{{ s.desc }}</view>
                 <text class="slide-cta">进入课件 →</text>
               </view>
             </view>

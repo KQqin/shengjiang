@@ -188,10 +188,11 @@ onUnmounted(() => {
         <button type="button" class="back" @click="goBack">← 返回首页</button>
         <text class="title">{{ courseTitle }}</text>
       </view>
-      <button type="button" class="btn-teach" @click.stop="toggleFullscreen">
-        {{ isFullscreen ? '退出全屏' : '全屏上课' }}
+      <button v-if="!isFullscreen" type="button" class="btn-teach" @click.stop="toggleFullscreen">
+        全屏上课
       </button>
     </view>
+    <button v-else type="button" class="fs-exit" @click.stop="toggleFullscreen">退出全屏</button>
 
     <view class="body">
       <view class="timeline">
@@ -214,7 +215,7 @@ onUnmounted(() => {
             :key="'sec-' + pageIndex"
             class="sec"
             :class="{
-              hero: sections[pageIndex].type === 'hero',
+              hero: sections[pageIndex].type === 'hero' || sections[pageIndex].type === 'party-hero',
               'sec--alt': pageIndex % 2 === 1 && !usePatriotBg(sections[pageIndex]) && sections[pageIndex].type !== 'full-image' && sections[pageIndex].type !== 'catalog' && sections[pageIndex].variant !== 'youth-portraits',
               'sec--game': ['history-choice-game', 'script-murder-game', 'single-game', 'dual-games'].includes(sections[pageIndex].type),
               'sec--game-battle': sections[pageIndex].type === 'history-choice-game',
@@ -223,8 +224,21 @@ onUnmounted(() => {
               'sec--catalog': sections[pageIndex].type === 'catalog',
               'sec--youth-portraits': sections[pageIndex].type === 'block' && sections[pageIndex].variant === 'youth-portraits',
               'sec--patriot-bg': usePatriotBg(sections[pageIndex]),
+              'sec--party': content?.partyTheme,
+              'sec--party-chapter': sections[pageIndex].type === 'chapter',
+              'sec--party-close': sections[pageIndex].type === 'party-close',
+              'sec--tone-govern': sections[pageIndex].tone === 'govern',
+              'sec--tone-open': sections[pageIndex].tone === 'open',
+              'sec--tone-heritage': sections[pageIndex].tone === 'heritage',
             }"
           >
+            <view v-if="content?.partyTheme" class="party-frame" aria-hidden="true">
+              <image class="party-corner party-corner--tl" src="/static/course/party/ornament/corner.svg" mode="aspectFit" />
+              <image class="party-corner party-corner--tr" src="/static/course/party/ornament/corner.svg" mode="aspectFit" />
+              <image class="party-corner party-corner--bl" src="/static/course/party/ornament/corner.svg" mode="aspectFit" />
+              <image class="party-corner party-corner--br" src="/static/course/party/ornament/corner.svg" mode="aspectFit" />
+            </view>
+
             <template v-if="sections[pageIndex].type === 'hero'">
               <view class="hero-h1">
                 <text>{{ heroData.title }}</text>
@@ -232,6 +246,20 @@ onUnmounted(() => {
               </view>
               <view class="hero-p">{{ heroData.sub }}</view>
             </template>
+
+            <view v-else-if="sections[pageIndex].type === 'party-hero'" class="party-hero">
+              <view class="party-hero-copy">
+                <view class="party-badge">{{ sections[pageIndex].badge }}</view>
+                <view class="party-hero-title">{{ sections[pageIndex].title }}</view>
+                <view class="party-hero-sub">{{ sections[pageIndex].subtitle }}</view>
+                <view class="party-hero-lead">{{ sections[pageIndex].lead }}</view>
+              </view>
+              <view class="party-hero-visual">
+                <image class="party-hero-photo" :src="sections[pageIndex].image" mode="aspectFill" />
+                <image class="party-seal" src="/static/course/party/ornament/seal-ring.svg" mode="aspectFit" />
+                <image class="party-star" src="/static/course/party/ornament/star.svg" mode="aspectFit" />
+              </view>
+            </view>
 
             <view v-else-if="sections[pageIndex].type === 'catalog'" class="catalog-slide">
               <view class="catalog-items">
@@ -280,14 +308,128 @@ onUnmounted(() => {
               <view v-if="sections[pageIndex].quote" class="quote">{{ sections[pageIndex].quote }}</view>
             </view>
 
+            <view v-else-if="sections[pageIndex].type === 'chapter'" class="party-chapter">
+              <view class="party-chapter-copy">
+                <view class="party-chapter-no">
+                  <image v-if="sections[pageIndex].motif" class="party-motif" :src="sections[pageIndex].motif" mode="aspectFit" />
+                  <text>第{{ sections[pageIndex].no }}部分</text>
+                </view>
+                <view class="party-chapter-title">{{ sections[pageIndex].title }}</view>
+                <view class="party-chapter-sub">{{ sections[pageIndex].subtitle }}</view>
+                <view v-if="sections[pageIndex].note" class="party-chapter-note">{{ sections[pageIndex].note }}</view>
+              </view>
+              <view class="party-chapter-visual">
+                <image class="party-chapter-photo" :src="sections[pageIndex].image" mode="aspectFill" />
+              </view>
+            </view>
+
+            <view v-else-if="sections[pageIndex].type === 'agenda'" class="party-agenda">
+              <view class="party-kicker">学习安排</view>
+              <view class="block-h2">{{ sections[pageIndex].heading }}</view>
+              <view v-if="sections[pageIndex].lead" class="party-lead">{{ sections[pageIndex].lead }}</view>
+              <view class="party-agenda-list">
+                <view v-for="(it, ii) in sections[pageIndex].items || []" :key="'ag-' + ii" class="party-agenda-item">
+                  <view class="party-agenda-tag">
+                    <image v-if="it.icon" class="party-agenda-icon" :src="it.icon" mode="aspectFit" />
+                    <text>{{ it.tag }}</text>
+                  </view>
+                  <view class="party-agenda-body">
+                    <view class="party-agenda-title">{{ it.title }}</view>
+                    <view class="party-agenda-text">{{ it.body }}</view>
+                  </view>
+                </view>
+              </view>
+              <view v-if="sections[pageIndex].quote" class="quote">{{ sections[pageIndex].quote }}</view>
+            </view>
+
             <view v-else-if="sections[pageIndex].type === 'media'" class="party-media">
               <image class="party-photo" :src="sections[pageIndex].image" mode="aspectFill" />
               <view class="party-copy">
+                <image v-if="sections[pageIndex].motif" class="party-watermark" :src="sections[pageIndex].motif" mode="aspectFit" />
+                <view v-if="sections[pageIndex].kicker" class="party-kicker">{{ sections[pageIndex].kicker }}</view>
                 <view class="block-h2">{{ sections[pageIndex].heading }}</view>
+                <view
+                  v-for="(p, pi) in sections[pageIndex].paragraphs || []"
+                  :key="'mp-' + pi"
+                  class="party-para"
+                >{{ p }}</view>
                 <view v-if="sections[pageIndex].points" class="party-points">
                   <view v-for="(pt, pti) in sections[pageIndex].points" :key="'mpt-' + pti" class="party-point">{{ pt }}</view>
                 </view>
                 <view v-if="sections[pageIndex].quote" class="quote">{{ sections[pageIndex].quote }}</view>
+              </view>
+            </view>
+
+            <view v-else-if="sections[pageIndex].type === 'grid'" class="party-grid-wrap">
+              <view v-if="sections[pageIndex].kicker" class="party-kicker">{{ sections[pageIndex].kicker }}</view>
+              <view class="block-h2">{{ sections[pageIndex].heading }}</view>
+              <view v-if="sections[pageIndex].lead" class="party-lead">{{ sections[pageIndex].lead }}</view>
+              <view class="party-grid" :class="'party-grid--' + (sections[pageIndex].columns || 2)">
+                <view v-for="(it, ii) in sections[pageIndex].items || []" :key="'gi-' + ii" class="party-card">
+                  <image v-if="it.icon" class="party-card-icon" :src="it.icon" mode="aspectFit" />
+                  <view class="party-card-title">{{ it.title }}</view>
+                  <view class="party-card-body">{{ it.body }}</view>
+                </view>
+              </view>
+              <view v-if="sections[pageIndex].quote" class="quote">{{ sections[pageIndex].quote }}</view>
+            </view>
+
+            <view v-else-if="sections[pageIndex].type === 'prose'" class="party-prose">
+              <image v-if="sections[pageIndex].motif" class="party-watermark party-watermark--prose" :src="sections[pageIndex].motif" mode="aspectFit" />
+              <view v-if="sections[pageIndex].kicker" class="party-kicker">{{ sections[pageIndex].kicker }}</view>
+              <view class="block-h2">{{ sections[pageIndex].heading }}</view>
+              <view
+                v-for="(p, pi) in sections[pageIndex].paragraphs || []"
+                :key="'pp-' + pi"
+                class="party-para"
+              >{{ p }}</view>
+              <view v-if="sections[pageIndex].points" class="party-points">
+                <view v-for="(pt, pti) in sections[pageIndex].points" :key="'ppt-' + pti" class="party-point">{{ pt }}</view>
+              </view>
+              <view v-if="sections[pageIndex].quote" class="quote">{{ sections[pageIndex].quote }}</view>
+            </view>
+
+            <view v-else-if="sections[pageIndex].type === 'bridge'" class="party-bridge">
+              <image class="party-bridge-photo" :src="sections[pageIndex].image" mode="aspectFill" />
+              <view class="party-bridge-copy">
+                <image v-if="sections[pageIndex].motif" class="party-watermark" :src="sections[pageIndex].motif" mode="aspectFit" />
+                <view v-if="sections[pageIndex].kicker" class="party-kicker">{{ sections[pageIndex].kicker }}</view>
+                <view class="block-h2">{{ sections[pageIndex].heading }}</view>
+                <view
+                  v-for="(p, pi) in sections[pageIndex].paragraphs || []"
+                  :key="'bp-' + pi"
+                  class="party-para"
+                >{{ p }}</view>
+                <view class="party-chips">
+                  <text v-for="(c, ci) in sections[pageIndex].chips || []" :key="'ch-' + ci" class="party-pill">{{ c }}</text>
+                </view>
+                <view v-if="sections[pageIndex].quote" class="quote">{{ sections[pageIndex].quote }}</view>
+              </view>
+            </view>
+
+            <view v-else-if="sections[pageIndex].type === 'reflect'" class="party-reflect">
+              <view class="block-h2">{{ sections[pageIndex].heading }}</view>
+              <view v-if="sections[pageIndex].lead" class="party-lead">{{ sections[pageIndex].lead }}</view>
+              <view class="party-reflect-list">
+                <view v-for="(pr, pri) in sections[pageIndex].prompts || []" :key="'rf-' + pri" class="party-reflect-item">
+                  <view class="party-reflect-no">{{ pri + 1 }}</view>
+                  <view>
+                    <view class="party-reflect-title">{{ pr.title }}</view>
+                    <view class="party-reflect-body">{{ pr.body }}</view>
+                  </view>
+                </view>
+              </view>
+              <view v-if="sections[pageIndex].quote" class="quote">{{ sections[pageIndex].quote }}</view>
+            </view>
+
+            <view v-else-if="sections[pageIndex].type === 'party-close'" class="party-close">
+              <image class="party-close-photo" :src="sections[pageIndex].image" mode="aspectFill" />
+              <view class="party-close-veil" />
+              <view class="party-close-copy">
+                <image class="party-star party-star--lg" src="/static/course/party/ornament/star.svg" mode="aspectFit" />
+                <view class="party-close-title">{{ sections[pageIndex].title }}</view>
+                <view v-for="(ln, li) in sections[pageIndex].lines || []" :key="'cl-' + li" class="party-close-line">{{ ln }}</view>
+                <view v-if="sections[pageIndex].quote" class="party-close-quote">{{ sections[pageIndex].quote }}</view>
               </view>
             </view>
 
@@ -301,7 +443,13 @@ onUnmounted(() => {
             </view>
 
             <view v-else-if="sections[pageIndex].type === 'video'" class="block party-video-block">
+              <view v-if="sections[pageIndex].kicker" class="party-kicker">{{ sections[pageIndex].kicker }}</view>
               <view v-if="sections[pageIndex].heading" class="block-h2">{{ sections[pageIndex].heading }}</view>
+              <view
+                v-for="(p, pi) in sections[pageIndex].paragraphs || []"
+                :key="'vp-' + pi"
+                class="party-para"
+              >{{ p }}</view>
               <video v-if="sections[pageIndex].src" class="party-video" :src="sections[pageIndex].src" controls />
               <view v-else class="video-placeholder">{{ sections[pageIndex].placeholder }}</view>
               <view v-if="sections[pageIndex].points" class="party-points">

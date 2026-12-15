@@ -1,4 +1,5 @@
 <script setup>
+import DecemberPlayer from '../components/DecemberPlayer.vue'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import {
@@ -18,6 +19,7 @@ import {
 
 const courseId = ref('1')
 const pageIndex = ref(0)
+const december = computed(() => courseId.value === '12')
 const modalOpen = ref(false)
 const modalTitle = ref('')
 const modalScenario = ref('')
@@ -26,6 +28,7 @@ const modalChoices = ref([])
 const modalFeedback = ref('')
 const selectedChoice = ref(-1)
 const isFullscreen = ref(false)
+const windowPresentation = ref(false)
 const pageRoot = ref(null)
 
 const content = computed(() => courseContent[courseId.value] || courseContent[Number(courseId.value)])
@@ -156,10 +159,18 @@ function usePatriotBg(section) {
 
 async function toggleFullscreen() {
   if (typeof document === 'undefined') return
+  if (december.value && windowPresentation.value) {
+    windowPresentation.value = false
+    return
+  }
   const wasActive = isFullscreen.value
   const active = await toggleTeachingFullscreen()
   isFullscreen.value = active
   if (!wasActive && !active) {
+    if (december.value) {
+      windowPresentation.value = true
+      return
+    }
     uni.showToast?.({ title: '当前环境不支持全屏', icon: 'none' })
   }
 }
@@ -182,7 +193,13 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <view ref="pageRoot" class="page-classroom" :class="{ 'page-classroom--fullscreen': isFullscreen }">
+  <DecemberPlayer
+    v-if="december"
+    :fullscreen="isFullscreen || windowPresentation"
+    @toggle="toggleFullscreen"
+    @back="goBack"
+  />
+  <view v-else ref="pageRoot" class="page-classroom" :class="{ 'page-classroom--fullscreen': isFullscreen }">
     <view class="topbar">
       <view class="topbar-left">
         <button type="button" class="back" @click="goBack">← 返回首页</button>
@@ -192,7 +209,7 @@ onUnmounted(() => {
         全屏上课
       </button>
     </view>
-    <button v-else type="button" class="fs-exit" @click.stop="toggleFullscreen">退出全屏</button>
+    <button v-if="isFullscreen" type="button" class="fs-exit" @click.stop="toggleFullscreen">退出全屏</button>
 
     <view class="body">
       <view class="timeline">

@@ -42,7 +42,19 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
-  plugins: [Uni(), sharedStaticPlugin()],
+  plugins: [Uni(), sharedStaticPlugin(), {
+    // 将两款小游戏的共用图集嵌入按需加载的游戏模块，避免演示途中再次请求静态文件。
+    name: 'long-road-art',
+    resolveId(id) {
+      if (id === 'virtual:road-art') return '\0virtual:road-art'
+    },
+    load(id) {
+      if (id !== '\0virtual:road-art') return
+      const file = fileURLToPath(new URL('./src/static/long-road/wheel.png', import.meta.url))
+      this.addWatchFile(file)
+      return "export default '" + fs.readFileSync(file, 'base64') + "'"
+    },
+  }],
   server: {
     host: true,
     port: 5173,

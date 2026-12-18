@@ -1,5 +1,7 @@
 <script setup>
-import { computed, h, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, h, onMounted, onUnmounted, ref, watch } from 'vue'
+const LongRoad = defineAsyncComponent(() => import('../games/long-road/LongRoad.vue'))
+const gaming = ref(false)
 import { onHide, onShow } from '@dcloudio/uni-app'
 import { courseContent } from '../data/course-content.js'
 
@@ -47,6 +49,7 @@ function step(delta) {
   if (!playing.value) jump(index.value + delta)
 }
 function keys(e) {
+  if (gaming.value) return
   if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return
   if (e.key === 'Escape' && props.fullscreen) {
     emit('toggle')
@@ -88,7 +91,8 @@ onUnmounted(cleanup)
 </script>
 
 <template>
-  <view class="dec-player" :class="{ presenting: fullscreen }" @mousemove="reveal">
+  <LongRoad v-if="gaming" @exit="gaming = false" />
+  <view v-else class="dec-player" :class="{ presenting: fullscreen }" @mousemove="reveal">
     <view v-if="!collapsed && !fullscreen" class="directory">
       <button class="back" @click="stopVideo(); emit('back')"><Icon name="back" />返回首页</button>
       <view class="heading">十二月主题党日</view>
@@ -114,6 +118,7 @@ onUnmounted(cleanup)
         <button v-else-if="slide.video" class="play" @click.stop="playing = true" @contextmenu.stop.prevent>
           <Icon name="play" />播放微视频
         </button>
+        <button v-else-if="index === 8" class="launch-road" @click.stop="gaming = true">开始游戏　›</button>
       </view>
       <view class="controls" :class="{ hidden: fullscreen && (!visible || playing) }">
         <view class="track"><view class="progress" :style="{width: (index + 1) / count * 100 + '%'}" /></view>
@@ -249,4 +254,8 @@ onUnmounted(cleanup)
     &.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
   }
 }
+</style>
+<style>
+.dec-player .canvas .launch-road{position:absolute;bottom:13%;left:12%;height:auto;padding:.65em 2em;border-radius:3em;background:linear-gradient(#cd391e,#941809);font:bold clamp(18px,2vw,35px) serif;color:#fff5da;border:2px solid #ecbd62;box-shadow:0 5px 14px #652a1640}
+.dec-player .canvas .launch-road:hover{filter:brightness(1.12)}
 </style>

@@ -250,6 +250,74 @@
       color: white;
     }
 
+    .slide-picks {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .slide-pick {
+      position: relative;
+      width: 132px;
+      overflow: visible;
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(4px);
+    }
+
+    .slide-pick-btn,
+    .slide-pick-option {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      min-height: 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      color: white;
+      border-radius: 0;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+
+    .slide-pick-btn {
+      border-bottom: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .slide-pick-value {
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .slide-pick-btn::after,
+    .slide-pick-option::after {
+      border: 0;
+    }
+
+    .slide-pick-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 3;
+      padding: 4px;
+      border-radius: 6px;
+      background: rgba(40, 16, 16, 0.92);
+    }
+
+    .slide-pick-option {
+      white-space: nowrap;
+    }
+
     .slide-tag {
       display: inline-block;
       font-size: 12px;

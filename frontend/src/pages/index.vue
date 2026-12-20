@@ -13,6 +13,11 @@ const filter = ref('all')
 const libView = ref('waterfall')
 const searchQuery = ref('')
 const columnsRendered = ref(false)
+const colleges = ['经济贸易学院']
+const branches = ['经济学支部']
+const college = ref('经济贸易学院')
+const branch = ref('经济学支部')
+const openPick = ref('')
 
 const trackStyle = computed(() => ({
   transform: `translateX(-${slideIdx.value * 100}%)`,
@@ -68,10 +73,25 @@ function onSearchInput(e) {
   searchQuery.value = e.detail?.value ?? e.target?.value ?? ''
 }
 
+function togglePick(kind) {
+  openPick.value = openPick.value === kind ? '' : kind
+}
+
+function chooseCollege(name) {
+  college.value = name
+  openPick.value = ''
+}
+
+function chooseBranch(name) {
+  branch.value = name
+  openPick.value = ''
+}
+
 let carouselTimer = null
 
 onMounted(() => {
   carouselTimer = setInterval(() => {
+    if (openPick.value) return
     goSlide((slideIdx.value + 1) % slides.length)
   }, 5000)
 })
@@ -135,7 +155,35 @@ onUnmounted(() => {
                 />
               </view>
               <view class="slide-content">
-                <text class="slide-tag">{{ s.tag }}</text>
+                <view v-if="s.id === 12" class="slide-picks" @click.stop>
+                  <view class="slide-pick">
+                    <button type="button" class="slide-pick-btn" @click.stop="togglePick('college')">你的学院</button>
+                    <view class="slide-pick-value">{{ college }}</view>
+                    <view v-if="openPick === 'college'" class="slide-pick-menu">
+                      <button
+                        v-for="name in colleges"
+                        :key="name"
+                        type="button"
+                        class="slide-pick-option"
+                        @click.stop="chooseCollege(name)"
+                      >{{ name }}</button>
+                    </view>
+                  </view>
+                  <view class="slide-pick">
+                    <button type="button" class="slide-pick-btn" @click.stop="togglePick('branch')">你的支部</button>
+                    <view class="slide-pick-value">{{ branch }}</view>
+                    <view v-if="openPick === 'branch'" class="slide-pick-menu">
+                      <button
+                        v-for="name in branches"
+                        :key="name"
+                        type="button"
+                        class="slide-pick-option"
+                        @click.stop="chooseBranch(name)"
+                      >{{ name }}</button>
+                    </view>
+                  </view>
+                </view>
+                <text v-if="s.tag" class="slide-tag">{{ s.tag }}</text>
                 <view class="slide-title">{{ s.title }}</view>
                 <view v-if="s.desc" class="slide-desc">{{ s.desc }}</view>
                 <text class="slide-cta">进入课件 →</text>
@@ -159,7 +207,7 @@ onUnmounted(() => {
           <view class="user-avatar">
             <image class="avatar-flag avatar-flag--lg" src="/static/avatar-red-flag.svg" mode="aspectFill" />
           </view>
-          <view class="user-name">经绘青红</view>
+          <view class="user-name">昭芯智绎</view>
           <view class="user-hint">最近学习 · 觉醒年代系列</view>
           <button type="button" class="btn btn-primary" @click="goCourse(11)">我的课程</button>
           <button type="button" class="btn btn-outline">我的制作</button>

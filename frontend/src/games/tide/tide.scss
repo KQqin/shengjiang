@@ -1,0 +1,94 @@
+.road.tide {
+ .shared-card {position:absolute;inset:0;background:#074941}
+ .shared-card img {display:block;width:100%;height:100%}
+ .card-actions {
+   position:absolute;left:4%;right:4%;top:85.65%;height:9.55%;
+   display:flex;align-items:center;justify-content:space-between;
+   background:#fef9ed;color:#084f46;font-size:2.15cqw;
+   button.red {margin:0;padding:.17em 1.15em;font-size:2.4cqw}
+ }
+
+ .tide-art,.voyage,.panel,.podium,button.closing {position:absolute;inset:0;background-size:100% 100%}
+ .tide-art>img {display:block;width:100%;height:100%}
+ button.hit {position:absolute;margin:0;bottom:2%;width:29%;height:12%;border:0;background-color:transparent;background-image:none;color:transparent;box-shadow:none;border-radius:0;padding:0}
+ button.hit:focus-visible {outline:.2cqw solid gold;outline-offset:-.3cqw}
+ .forward {right:4%}.prev {left:3%}
+ .slide-0 .forward {right:29%;width:42%;height:18%;bottom:4%}
+ .slide-1 .forward {left:8%;width:40%;height:16%;bottom:10%}
+ .slide-2 .forward {width:31%}
+ .corner,.resume {position:absolute;top:1%;left:1%;font-size:1.25cqw}
+ .resume {left:auto;right:1%}
+ .hit.returning {color:#fff7da;background:linear-gradient(#ea371a,#991607);border-radius:4em;font-size:2.5cqw}
+ .stats i.contract {background:url('/static/tide/rules2.png') 49.2% 82.7%/1798% 1012%}
+ .voyage {text-align:center;background:#fff3dc}
+ .voyage button.red {font-size:2.55cqw;min-width:26%;margin:0;line-height:1.1}
+ .go {position:absolute;bottom:4%;left:6%}
+ // 两幅原画的金色表壳位置略有不同，覆盖整个内盘，保留表壳和按钮。
+ .tide-clock {
+   position:absolute;left:49.94%;top:54%;width:16.9%;aspect-ratio:1;
+   transform:translate(-50%,-50%);border-radius:50%;
+   background:radial-gradient(#fffdf5 50%,#fff1d3 82%,#e1aa62);
+   box-shadow:inset 0 0 .6cqw #8c4508b8,0 0 .12cqw .09cqw #974606;
+   &.late {top:56.1%;width:16.4%}
+   &::before,.clock-track,.clock-face {position:absolute;border-radius:50%}
+   &::before {
+     content:'';inset:4%;
+     background:repeating-conic-gradient(from -1deg,#a9631a 0 2deg,transparent 2deg 30deg),
+       repeating-conic-gradient(from -.45deg,#cd995c 0 .9deg,transparent .9deg 6deg);
+     mask:radial-gradient(transparent 63%,black 64%);
+   }
+   .clock-track {
+     inset:10%;background:conic-gradient(#d92d12,#f7901c var(--remaining),#efdbba var(--remaining));
+   }
+   .clock-face {
+     inset:13.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+     background:radial-gradient(#fffef9,#fff4da);color:#b8220f;transition:color .35s;
+     b {font:900 6.35cqw/1 Arial,sans-serif;font-variant-numeric:tabular-nums;animation:tide-second .24s ease-out}
+     span {font-size:1.8cqw;line-height:1.25;color:#703a17}
+   }
+   &.urgent .clock-face {color:#eb270d}
+ }
+ .panel,.podium,.outcome {display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+ .prize {
+   strong,b,.medallion {position:absolute;display:grid;place-items:center}
+   strong {left:33.6%;width:32.8%;border-radius:3em;top:16.6%;height:8.4%;color:#fff8d6;background:linear-gradient(#cf2413,#a71908);font-size:3.55cqw}
+   b {left:30.5%;width:39%;border-radius:2em;top:66.5%;height:12.8%;background:linear-gradient(#fffbf0,#ffe6a7);color:#a71506;font-size:4.2cqw}
+   .medallion {left:31%;width:23.4%;height:36%;top:26.6%;border-radius:28%;border:.24cqw solid #f6c05e;background:radial-gradient(ellipse,#fff6c9 60%,#ffeab2 74%,transparent);box-shadow:0 0 1.2em #ffda6a}
+   .car {width:20cqw;height:20cqw}
+   button.hit {left:31%;width:38%;height:15%;bottom:2%}
+ }
+ .panel {background:linear-gradient(#fff9ed,#ffedc7);padding-bottom:1%}
+ .banner {width:100%;height:10.45cqw;flex:none;background-size:100cqw 56.25cqw;background-position:center top}
+ .headline {font-size:2.6cqw;color:#942014;line-height:1.22}
+ .headline span,.headline div {font-size:1.85cqw;color:#552914}
+ .entry,.team,.outcome {border:.26cqw double #d59839;border-radius:2cqw;background:linear-gradient(110deg,#fffefa,#ffefcf);box-shadow:0 .2cqw .4cqw #8a501534}
+ .entry {display:flex;align-items:center;justify-content:space-evenly;width:94%;height:6.8cqw;font-size:2cqw}
+ .entry strong {width:20%;font-size:2.45cqw}
+ .entry .car {margin:0;width:6.4cqw;height:6.4cqw}
+ .entry button,.entry b {width:27%;padding:.32em;margin:0;border-radius:3em}
+ .entry .active {background:linear-gradient(#349dfa,#00368c);color:white}
+ .entry .green.active {background:linear-gradient(#54bc28,#146100)}
+ .entry span {width:41%;font-size:1.84cqw;color:#9c2010}
+ .outcome {height:100%;width:46%;font-size:2.15cqw;padding:2% 0}
+ .outcome h1,.podium h1 {font:900 5cqw KaiTi,serif;margin:0}
+ .outcome strong,.gain {font-size:3.2cqw;color:#bc2011}
+ .outcome b,.champions strong {color:#fffbe1;background:linear-gradient(#de3219,#8d1103);padding:.1em 1em;border:.2cqw solid #f4c064;border-radius:2em}
+ .columns,.champions {display:flex;justify-content:center;gap:1cqw;width:97%}
+ .team {width:24%;padding:.6cqw 1cqw;font-size:1.98cqw}
+ .team strong {display:block;color:white;border-radius:1em;font-size:2.35cqw}
+ .team .car {width:12cqw;height:12cqw}
+ .team>div {display:flex;justify-content:space-between;margin:0 2.6cqw;border-top:1px solid #deb975}
+ .podium {isolation:isolate}
+ .podium::before {content:'';position:absolute;inset:0;z-index:-1;backdrop-filter:blur(1.3cqw);background:linear-gradient(#7e2104bd,#ffdc895e,#8c1600df)}
+ .podium h1 {color:#ffe9a1;text-shadow:0 .3cqw #9e1905;font-size:6cqw}
+ .champions strong {font-size:2.2cqw}
+ .champions .car {width:20cqw;height:20cqw;filter:drop-shadow(0 .6cqw .7cqw #64220387)}
+ .gain {background:#fff0cc;border-radius:2em;padding:0 1.2em;border:.22cqw solid gold}
+ .voyage .epilogue {position:absolute;bottom:2%;left:32%;width:36%;height:12%}
+ button.closing {width:100%;height:100%;background-size:100% 100%}
+ button.closing:hover {scale:1;filter:none}
+}
+@keyframes tide-second {from{transform:translateY(-.18cqw) scale(.94);opacity:.72}}
+@media (prefers-reduced-motion:reduce) {
+ .road.tide .tide-clock .clock-face b {animation:none}
+}

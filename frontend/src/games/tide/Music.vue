@@ -78,6 +78,7 @@ onMounted(()=>{
 onHide(pause)
 onShow(restore)
 onUnmounted(()=>{
+ started=false
  pause()
  document.removeEventListener('visibilitychange',visibility)
  document.removeEventListener('pointerdown',outside)

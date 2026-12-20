@@ -4,7 +4,7 @@ export const courseNames = {
   7: '乡村振兴战略解读',
   10: '延安精神与党的优良作风',
   11: '革命年代青年榜样故事',
-  12: '广外经贸学院十二月党日活动',
+  12: '经济学本科学生党支部',
 }
 
 export const defaultGame = {

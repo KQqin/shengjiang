@@ -1,6 +1,6 @@
 <script setup>
 import { computed, defineAsyncComponent, h, onMounted, onUnmounted, ref, watch } from 'vue'
-const LongRoad = defineAsyncComponent(() => import('../games/long-road/LongRoad.vue'))
+const Tide = defineAsyncComponent(() => import('../games/tide/Tide.vue'))
 const gaming = ref(false)
 import { onHide, onShow } from '@dcloudio/uni-app'
 import { courseContent } from '../data/course-content.js'
@@ -91,7 +91,7 @@ onUnmounted(cleanup)
 </script>
 
 <template>
-  <LongRoad v-if="gaming" @exit="gaming = false" />
+  <Tide v-if="gaming" @exit="gaming = false" />
   <view v-else class="dec-player" :class="{ presenting: fullscreen }" @mousemove="reveal">
     <view v-if="!collapsed && !fullscreen" class="directory">
       <button class="back" @click="stopVideo(); emit('back')"><Icon name="back" />返回首页</button>
@@ -107,18 +107,20 @@ onUnmounted(cleanup)
     </view>
     <view class="screen">
       <view class="canvas" @click="step(1)" @contextmenu.prevent="step(-1)">
-        <template v-for="(item, n) in course.sections" :key="item.src">
-          <img v-if="Math.abs(index - n) <= 1" :src="item.src" :alt="item.alt"
-            :aria-hidden="index !== n" class="picture" :class="{ shown: index === n }" draggable="false" />
-        </template>
+        <view class="frame">
+          <template v-for="(item, n) in course.sections" :key="item.src">
+            <img v-if="Math.abs(index - n) <= 1" :src="item.src" :alt="item.alt"
+              :aria-hidden="index !== n" class="picture" :class="{ shown: index === n }" draggable="false" />
+          </template>
+          <button v-if="!playing && slide.video" class="play" aria-label="播放视频" :style="slide.play ? { left: slide.play.x, top: slide.play.y } : undefined" @click.stop="playing = true" @contextmenu.stop.prevent>
+            <Icon name="play" />
+          </button>
+          <button v-else-if="index === count - 1" class="launch-road" @click.stop="gaming = true">开始游戏　›</button>
+        </view>
         <view v-if="playing" class="movie" @click.stop @contextmenu.stop>
           <VideoPlayer />
           <button class="return" @click.stop="stopVideo"><Icon name="back" />返回课件</button>
         </view>
-        <button v-else-if="slide.video" class="play" @click.stop="playing = true" @contextmenu.stop.prevent>
-          <Icon name="play" />播放微视频
-        </button>
-        <button v-else-if="index === 8" class="launch-road" @click.stop="gaming = true">开始游戏　›</button>
       </view>
       <view class="controls" :class="{ hidden: fullscreen && (!visible || playing) }">
         <view class="track"><view class="progress" :style="{width: (index + 1) / count * 100 + '%'}" /></view>
@@ -213,8 +215,17 @@ onUnmounted(cleanup)
   .ordinal { font: 14px Arial,sans-serif; color: var(--accent); }
   .screen, .canvas { position: relative; flex: 1; min-width: 0; min-height: 0; }
   .screen { display: flex; flex-direction: column; }
+  .canvas { container-type: size; }
+  .frame {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(100cqw, calc(100cqh * 16 / 9));
+    height: min(100cqh, calc(100cqw * 9 / 16));
+    transform: translate(-50%, -50%);
+  }
   .picture, .movie { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .picture { pointer-events: none; object-fit: contain; opacity: 0; transition: opacity .24s; }
+  .picture { pointer-events: none; object-fit: fill; opacity: 0; transition: opacity .24s; }
   .shown { opacity: 1; }
   .movie { background: #f8f5ef; }
   .play, .return {
@@ -227,7 +238,16 @@ onUnmounted(cleanup)
     &:hover { background: #842019; color: white; }
     &:active { background: #691911; }
   }
-  .play { bottom: 8%; left: 50%; transform: translateX(-50%); }
+  .play {
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+  }
   .return { top: 14px; left: 14px; }
   .controls {
     display: grid;
@@ -256,6 +276,6 @@ onUnmounted(cleanup)
 }
 </style>
 <style>
-.dec-player .canvas .launch-road{position:absolute;bottom:13%;left:12%;height:auto;padding:.65em 2em;border-radius:3em;background:linear-gradient(#cd391e,#941809);font:bold clamp(18px,2vw,35px) serif;color:#fff5da;border:2px solid #ecbd62;box-shadow:0 5px 14px #652a1640}
+.dec-player .frame .launch-road{position:absolute;bottom:13%;left:12%;height:auto;padding:.65em 2em;border-radius:3em;background:linear-gradient(#cd391e,#941809);font:bold clamp(18px,2vw,35px) serif;color:#fff5da;border:2px solid #ecbd62;box-shadow:0 5px 14px #652a1640}
 .dec-player .canvas .launch-road:hover{filter:brightness(1.12)}
 </style>

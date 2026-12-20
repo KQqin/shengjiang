@@ -20,27 +20,38 @@ export const defaultGame = {
 // 章节起点和页序均从此处生成，章节内可包含多张课件。
 const decemberChapters = [
   { title: '课程导入', pages: [
-    { file: '01.png', alt: '守初心，强本领，担使命' },
+    { file: '01.png', alt: '深学全会精神 勇担青年使命' },
   ] },
-  { title: '守初心', pages: [
-    { file: '02.webp', alt: '全面从严治党，人民监督与自我革命' },
-    { file: '03.png', alt: '增强党性，无人监督时的选择' },
+  { title: '活动背景', pages: [
+    { file: '02.png', alt: '活动背景' },
+    { file: '03.png', alt: '本次党日学习重点方向' },
   ] },
-  { title: '强本领', pages: [
-    { file: '04.png', alt: '建设亚太共同体与四个坚持' },
-    { file: '05.webp', alt: '四大支柱与经贸专业能力' },
+  { title: '五中全会', pages: [
+    { file: '04.png', alt: '深入学习贯彻二十届五中全会精神' },
+    { file: '05.png', alt: '会议概况' },
+    { file: '06.png', alt: '全会核心精神' },
+    { file: '07.png', alt: '四大重点学习维度' },
+    { file: '08.png', alt: '新时代青年党员如何作为' },
+    { file: '09.png', alt: '视频学习｜五中全会《决定》', video: '/static/course/party/1220/plenary.mp4', play: { x: '72.1%', y: '49.8%' } },
   ] },
-  { title: '担使命', pages: [
-    { file: '06.webp', alt: '孙中山先生六种宝贵精神与广外担当' },
+  { title: '亚太会议', pages: [
+    { file: '10.png', alt: '学习贯彻亚太经合组织会议重要讲话精神' },
+    { file: '11.png', alt: 'APEC会议概况' },
+    { file: '12.png', alt: '四个坚持' },
+    { file: '13.png', alt: '四大支柱' },
+    { file: '14.png', alt: '视频学习｜APEC深圳会议', video: '/static/course/party/1220/apec-shenzhen.mp4', play: { x: '71.5%', y: '51.7%' } },
   ] },
-  { title: '视频学习', pages: [
-    { file: '07.webp', alt: '建设亚太共同体', video: '/static/course/party/apec.mp4' },
+  { title: '孙中山', pages: [
+    { file: '15.png', alt: '学习纪念孙中山先生诞辰160周年大会讲话精神' },
+    { file: '16.png', alt: '孙中山的历史功勋' },
+    { file: '17.png', alt: '六种宝贵精神' },
+    { file: '18.png', alt: '视频学习｜纪念孙中山先生诞辰160周年', video: '/static/course/party/1220/sun.mp4', play: { x: '75.8%', y: '45.2%' } },
   ] },
-  { title: '总结交流', pages: [
-    { file: '08.png', alt: '根、干、果总结与心得交流' },
+  { title: '心得分享', pages: [
+    { file: '19.png', alt: '心得分享' },
   ] },
   { title: '漫漫长路', pages: [
-    { file: '09.png', alt: '漫漫长路，现在开局' },
+    { file: '20.png', alt: '漫漫长路，现在开局' },
   ] },
 ]
 const decemberSlides = decemberChapters.flatMap(({ pages }, chapter) =>
